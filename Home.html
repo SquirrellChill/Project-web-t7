@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Cambodia - Kingdom of Wonder</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#0e7490', // A nice dark cyan/teal for highlights
+                        'dark-bg': '#1f2937', // Dark background for contrast
+                    },
+                    backgroundImage: {
+                        // Using the user's provided path for the Hero section
+                        'hero-cambodia': "url('photo_2025-12-02_11-11-56.jpg')",
+                        // NEW: A separate image for the About section (using a placeholder for demonstration)
+                        'about-cambodia': "url('Angkor Wat - another wonder of the world.jpg')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Apply the Inter font globally */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #ffffff; /* Default text color is white (used for dark sections) */
+            scroll-behavior: smooth; /* Enable smooth scrolling for all internal links */
+        }
+
+        /* Shared styling for background image, cover, and the dark overlay effect */
+        .full-bg-overlay {
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            position: relative;
+            /* Gradient overlay for better text contrast, simulating the dark moody look */
+            box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.4); 
+        }
+
+        /* Specific height for the main hero section (100% viewport height) */
+        .hero-section-height {
+            height: 100vh;
+        }
+
+        /* Style for the desktop navigation links hover effect */
+        .nav-link {
+            position: relative;
+            padding: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #d1d5db; /* Light gray on hover */
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0%;
+            height: 2px;
+            background-color: #ffffff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Utility class for the mobile menu overlay */
+        .mobile-menu-overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            transition: opacity 0.3s ease;
+        }
+
+        /* Utility class for the mobile menu drawer */
+        .mobile-menu-drawer {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg min-h-screen">
+
+    <!-- FIXED Navigation Bar (Stays on top when scrolling) -->
+    <nav class="fixed top-0 left-0 right-0 p-6 z-20 bg-black bg-opacity-30 backdrop-blur-sm"> 
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo/Brand -->
+            <a href="#" class="text-2xl font-bold text-white tracking-wider">
+                Enjoy <span class="text-primary">Trip</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex space-x-8 text-lg font-medium">
+                <!-- Links now point to section IDs for smooth scrolling -->
+                <a href="#home" class="nav-link">HOME</a>
+                <a href="#about" class="nav-link">ABOUT</a>
+                <a href="#" class="nav-link">DESTINATION</a>
+                <a href="#" class="nav-link">CONTACT</a>
+            </div>
+
+            <!-- Mobile Menu Icon (Hamburger Button) -->
+            <button id="menu-open-btn" class="md:hidden text-white focus:outline-none p-1 rounded-md hover:bg-white hover:text-dark-bg transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Drawer (Off-Canvas Menu) -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 transform translate-x-full mobile-menu-overlay md:hidden hidden">
+        
+        <!-- Drawer content -->
+        <div class="absolute right-0 top-0 bottom-0 w-64 bg-dark-bg p-6 shadow-2xl mobile-menu-drawer flex flex-col">
+            
+            <!-- Close Button -->
+            <div class="flex justify-end mb-8">
+                <button id="menu-close-btn" class="text-white focus:outline-none p-1 rounded-full hover:bg-primary transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Links -->
+            <div class="space-y-6 text-xl font-medium">
+                <a href="#home" class="block text-white hover:text-primary transition duration-200 menu-link">HOME</a>
+                <a href="#about" class="block text-white hover:text-primary transition duration-200 menu-link">ABOUT</a>
+                <a href="#" class="block text-white hover:text-primary transition duration-200 menu-link">DESTINATION</a>
+                <a href="#" class="block text-white hover:text-primary transition duration-200 menu-link">CONTACT</a>
+            </div>
+        </div>
+        
+        <!-- Invisible overlay area to close the menu -->
+        <div id="menu-overlay" class="absolute inset-0 w-full"></div>
+    </div>
+
+
+    <!-- 1. Hero Section (Page 1) - Image Background with Overlay -->
+    <header id="home" class="full-bg-overlay hero-section-height bg-hero-cambodia pt-24">
+        
+        <!-- Hero Content -->
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full">
+            <div class="max-w-lg">
+                <p class="text-xl font-light mb-3 tracking-widest text-gray-300 opacity-80">Kingdom of Wonder</p>
+                
+                <!-- Main Headings -->
+                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold leading-tight mb-4">
+                    Welcome to <br>
+                    <span class="text-primary-100 drop-shadow-lg" style="color: #ffffff;">Cambodia</span>
+                </h1>
+                
+                <!-- Subtext/Description -->
+                <p class="text-lg md:text-xl font-light mb-10 max-w-md text-gray-200">
+                    Discover the Land of Ancient Temples, Rich culture, and Warm Hospitality
+                </p>
+
+                <!-- Action Button links down to the About section -->
+                <a href="#about" class="inline-block px-8 py-3 text-white text-lg font-semibold rounded-full border-2 border-white hover:bg-white hover:text-dark-bg transition duration-300 shadow-xl">
+                    Explore now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. About Cambodia Section (Page 2) - Now has its own distinct background image -->
+    <section id="about" class="full-bg-overlay bg-about-cambodia py-32 md:py-48">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 w-full">
+            <div class="max-w-3xl">
+                <!-- Main Heading -->
+                <h2 class="text-5xl sm:text-6xl font-extrabold mb-8">
+                    About <span class="text-primary-100 drop-shadow-lg" style="color: #ffffff;">Cambodia</span>
+                </h2>
+                
+                <!-- Description -->
+                <p class="text-xl md:text-2xl font-light leading-relaxed max-w-3xl text-gray-200">
+                    Cambodia is a land of timeless temples, vibrant traditions, and warm hospitality. Rooted in the legacy of the Khmer Empire, its culture shines through dance, crafts, and festivals. Our mission is to share this heritage with the world through authentic, sustainable travel experiences.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript for Mobile Menu Functionality -->
+    <script>
+        const menuBtn = document.getElementById('menu-open-btn');
+        const closeBtn = document.getElementById('menu-close-btn');
+        const menu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('menu-overlay');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        function toggleMenu() {
+            // Toggle visibility of the menu container
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling background
+                
+                // Allow CSS transition to start after display block
+                setTimeout(() => {
+                    menu.classList.remove('translate-x-full');
+                    menu.classList.add('translate-x-0');
+                }, 10);
+
+            } else {
+                menu.classList.remove('translate-x-0');
+                menu.classList.add('translate-x-full');
+                document.body.style.overflow = ''; // Restore scrolling
+
+                // Hide the menu completely after the transition ends
+                setTimeout(() => {
+                    menu.classList.add('hidden');
+                }, 300); // Must match CSS transition duration
+            }
+        }
+
+        // Event Listeners
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        // Close menu when a link is clicked
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // Smooth scroll will be handled by the default smooth-scroll CSS property
+                toggleMenu(); 
+            });
+        });
+    </script>
+</body>
+</html>
